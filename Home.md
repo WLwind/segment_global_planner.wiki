@@ -25,5 +25,5 @@
 ## 清理路径服务
 本插件提供一个ROS服务用于清理已规划出的路径，当线段路径由于操作失误或者机器人位置漂移而陷入障碍物或者很狭窄的位置造成机器人无法通过时，可用命令行或者rqt来请求服务clear_trajectory进行原路径的清除（在rviz中不会立即清除显示的路径，再次发布目标时会清除之前的路径显示），命令行如下：
 `rosservice call /move_base/SegmentGlobalPlanner/clear_trajectory "{}"`
-##注意事项
-segment_global_planner的目标容限值（child_goal_threshold）需要比局部路径规划器的目标容限值大，同时配合一定的全局规划更新频率，才能保证衔接更流畅。此参数可以通过动态调参rqt_reconfigure来修改。
+## 注意事项
+segment_global_planner的目标容限值（child_goal_threshold）需要比局部路径规划器的目标容限值大，同时配合一定的全局规划更新频率，才能保证衔接更流畅。此参数可以在roslaunch时提前读取yaml文件发布（在本功能包的param目录下有示例），也可以通过动态调参rqt_reconfigure来修改。
