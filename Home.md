@@ -27,3 +27,9 @@
 `rosservice call /move_base/SegmentGlobalPlanner/clear_trajectory "{}"`
 ## 注意事项
 segment_global_planner的目标容限值（child_goal_threshold）需要比局部路径规划器的目标容限值大，同时配合一定的全局规划更新频率，才能保证衔接更流畅。此参数可以在roslaunch时提前读取yaml文件发布（在本功能包的param目录下有示例），也可以通过动态调参rqt_reconfigure来修改。
+## 动态调参
+启动动态调参：`rosrun rqt_reconfigure rqt_reconfigure`  
+在左侧可以看到move_base节点，在其子目录中，选中SegmentGlobalPlanner，右侧会显示本插件的几个参数：  
+- threshold_point_on_line 脱线阈值，机器人与线段距离（米）超过此值则被视为脱线
+- point_interval 插入点间隔，轨迹中的两个位姿之间的间隔距离（米）
+- child_goal_threshold 子目标点的容差，与线段目标点的距离（米）小于此值则被视为到达目标点，规划器会切换到下一线段，此值应大于局部路径规划的XY方向终点容差  
