@@ -23,7 +23,7 @@
 2. 用rviz工具栏的Publish Point，点击，然后可以在地图上点击（不是拖拽）发布目标，此方式可以连续发布目标点。__此方式也是对于用户最方便容易的方式。__
 3. 用ROS的actionlib接口调用move_base的action，可以用C++或者Python来实现，可以参考ROS官方api来实现，[这个功能包](https://github.com/WLwind/move_base_clients)也可作为参考。
 ## 清理路径服务
-本插件提供一个ROS服务用于清理已规划出的路径，当线段路径由于操作失误或者机器人位置漂移而陷入障碍物或者很狭窄的位置造成机器人无法通过时，可用命令行或者rqt来请求服务clear_trajectory进行原路径的清除（在rviz中不会立即清除显示的路径，再次发布目标时会清除之前的路径显示），命令行如下：
+本插件提供一个ROS服务用于清理已规划出的路径，当线段路径由于操作失误或者机器人位置漂移而陷入障碍物或者很狭窄的位置造成机器人无法通过时，可用命令行或者rqt来请求服务clear_trajectory进行原路径的清除，命令行如下：
 `rosservice call /move_base/SegmentGlobalPlanner/clear_trajectory "{}"`
 ## 注意事项
 segment_global_planner的目标容限值（child_goal_threshold）需要比局部路径规划器的目标容限值大，同时配合一定的全局规划更新频率，才能保证衔接更流畅。此参数可以在roslaunch时提前读取yaml文件发布（在本功能包的param目录下有示例），也可以通过动态调参rqt_reconfigure来修改。
